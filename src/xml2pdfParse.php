@@ -1,7 +1,7 @@
 <?php
 
   /*
-    Copyright (C) 2025
+    Copyright (C) 2025-2026
 
     This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
     This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
@@ -37,7 +37,7 @@
     // cele mai comune tipuri de documente, instrumente de plată și unități de măsură, la restul se afișează doar codul
 
     $tipuriDocument=array('-'=>'Nedefinit','380'=>'Factură','381'=>'Notă de creditare','751'=>'Factură - informații în scopuri contabile');
-    $instrumentePlata=array('1'=>'Nespecificat','10'=>'Numerar','42'=>'Ordin de plată','48'=>'Card bancar','54'=>'Card de credit','55'=>'Card de debit','68'=>'Plata online','ZZZ'=>'Instrument agreat');
+    $instrumentePlata=array('1'=>'Nespecificat','8'=>'Hold','10'=>'Numerar','42'=>'Ordin de plată','48'=>'Card bancar','54'=>'Card de credit','55'=>'Card de debit','68'=>'Plata online','ZZZ'=>'Instrument agreat');
     $unitati=array(
       'C62'=>'unitate',
       'EA'=>'unitate',
@@ -62,7 +62,7 @@
     );
 
     $xmlString=preg_replace('/([ \n]{1}(xmlns|xsi)(:[a-zA-Z0-9]+){0,1}[ ]*=[ ]*"[^"]+")/','',$xmlString);
-    $xmlString=str_replace(array('<cbc:','</cbc:','<cac:','</cac:','<ubl:','</ubl:'),array('<','</','<','</','<','</'),$xmlString);
+    $xmlString=str_replace(array('<cbc:','</cbc:','<cac:','</cac:','<ubl:','</ubl:','<ns2:','</ns2:','<ns3:','</ns3:','<ns4:','</ns4:'),array('<','</','<','</','<','</','<','</','<','</','<','</'),$xmlString);
     $xml=simplexml_load_string($xmlString);
 
     if ($xml!==false) {
